@@ -7,28 +7,21 @@ import ui
 st.set_page_config(page_title="AeroGraph Karachi", layout="wide", initial_sidebar_state="expanded")
 st.markdown(ui.CSS, unsafe_allow_html=True)
 
-def view(name, title, **kw):
-    return st.Page(f"views/{name}.py", title=title, **kw)
+
+def view(name, title):
+    return st.Page(f"views/{name}.py", title=title)
 
 
 sections = {
-    "": [view("overview", "Overview", default=True)],
+    "": [st.Page("dashboard.py", title="Dashboard", default=True)],
     "Weather": [view("forecast", "Forecast"), view("report", "Report"), view("alerts", "Alerts")],
     "Analytics": [view("eda", "EDA"), view("forecast_vs_actual", "Forecast vs Actual"),
                   view("models", "Models"), view("explain", "Explainability")],
     "Monitoring": [view("drift", "Drift"), view("agents", "Agents"), view("failures", "Failures")],
 }
-page = st.navigation(sections, position="top")
+page = st.navigation(sections, expanded=True)
 
 with st.sidebar:
-    st.header("AeroGraph Karachi")
-    st.caption("Weather and air quality analytics")
-    st.divider()
-    for section, items in sections.items():
-        if section:
-            st.caption(section.upper())
-        for p in items:
-            st.page_link(p)
     st.divider()
     state = data.agent_state()
     if state.get("last_run"):

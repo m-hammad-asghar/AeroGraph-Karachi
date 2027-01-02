@@ -11,14 +11,26 @@ METRICS = {
     "uv_index": ("UV Index", "UV", "#ca8a04"),
     "wind_speed": ("Wind Speed", "km/h", "#059669"),
 }
+CARDS = {**METRICS, "rain_probability": ("Rain Chance", "%", "#4f46e5")}
 LEVEL_COLORS = {"normal": "#16a34a", "watch": "#ca8a04", "warning": "#ea580c",
                 "danger": "#dc2626", "emergency": "#7f1d1d"}
 
 CSS = """
 <style>
-.block-container {padding-top: 4.5rem; max-width: 1200px;}
-.cards {display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-        gap: 14px; margin: 8px 0 20px;}
+.block-container {padding-top: 3.5rem; max-width: 1200px;}
+[data-testid="stSidebar"] {background: linear-gradient(180deg, #0f172a, #1e3a8a);}
+[data-testid="stSidebarNav"]::before {content: "AeroGraph Karachi"; display: block; color: #fff;
+    font-size: 1.35rem; font-weight: 700; padding: 0 20px 18px;}
+[data-testid="stSidebarNav"] span {color: #cbd5e1;}
+[data-testid="stSidebarNavLink"] {border-radius: 8px; padding: 6px 12px;}
+[data-testid="stSidebarNavLink"]:hover {background: rgba(255,255,255,.10);}
+[data-testid="stSidebarNavLink"][aria-current="page"] {background: #2563eb;}
+[data-testid="stSidebarNavLink"][aria-current="page"] span {color: #fff; font-weight: 600;}
+[data-testid="stNavSectionHeader"] span {color: #93c5fd;}
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"] {color: #cbd5e1;}
+.cards {display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 8px 0 20px;}
+@media (max-width: 1000px) {.cards {grid-template-columns: repeat(2, 1fr);}}
+@media (max-width: 500px) {.cards {grid-template-columns: 1fr;}}
 .card {background: #fff; border: 1px solid #e2e8f0; border-top: 4px solid; border-radius: 10px;
        padding: 16px;}
 .card .name {color: #64748b; font-size: .85rem;}
@@ -42,10 +54,9 @@ def label(col):
 def cards(current, alerts):
     by_metric = {}
     for a in alerts.values():
-        key = "precipitation" if a["metric"] == "rain_probability" else a["metric"]
-        by_metric.setdefault(key, a)
+        by_metric.setdefault(a["metric"], a)
     html = ""
-    for col, (name, unit, color) in METRICS.items():
+    for col, (name, unit, color) in CARDS.items():
         a = by_metric.get(col)
         level, text = (a["level"], a["label"]) if a else ("normal", "Normal")
         html += (f'<div class="card" style="border-top-color:{color}"><div class="name">{name}</div>'
@@ -60,7 +71,7 @@ def show(fig, height=340):
 
 
 def line(df, col):
-    name, unit, color = METRICS[col]
+    name, unit, color = CARDS[col]
     fig = px.area(df, x=df.index, y=col, labels={col: f"{name} ({unit})", "x": ""})
     fig.update_traces(line_color=color)
     show(fig)
