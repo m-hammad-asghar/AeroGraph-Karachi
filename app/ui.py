@@ -18,7 +18,7 @@ LEVEL_COLORS = {"normal": "#16a34a", "watch": "#ca8a04", "warning": "#ea580c",
 CSS = """
 <style>
 .block-container {padding-top: 3.5rem; max-width: 1200px;}
-[data-testid="stSidebar"] {background: linear-gradient(180deg, #0f172a, #1e3a8a);}
+[data-testid="stSidebar"] {background: #0f172a;}
 [data-testid="stSidebarNav"]::before {content: "AeroGraph Karachi"; display: block; color: #fff;
     font-size: 1.35rem; font-weight: 700; padding: 0 20px 18px;}
 [data-testid="stSidebarNav"] span {color: #cbd5e1;}
@@ -37,6 +37,22 @@ CSS = """
 .card .value {color: #0f172a; font-size: 1.9rem; font-weight: 700;}
 .card .unit {font-size: .9rem; color: #64748b; margin-left: 4px;}
 .card .status {font-size: .8rem; font-weight: 600;}
+[data-testid="stSidebarHeader"] {height: 2rem; padding: 4px 12px; margin: 0;}
+[data-testid="stSidebarNav"]::before {padding-bottom: 6px;}
+[data-testid="stSidebarNavLink"] {padding: 1px 10px; margin-top: 0; margin-bottom: 0;}
+[data-testid="stNavSectionHeader"] {min-height: 0; height: 1.6rem; margin: 2px 0 0;}
+[data-testid="stSidebarNavSeparator"] {display: none;}
+[data-testid="stSidebarUserContent"] {padding: 8px 12px 12px;}
+.status-box {background: #fef3c7; color: #78350f; border-radius: 8px; padding: 8px 12px; font-size: .85rem;}
+[data-testid="stSidebarHeader"] {height: 1rem;}
+[data-testid="stSidebarNav"]::before {padding-bottom: 1.5vh;}
+[data-testid="stSidebarNavLink"] {min-height: 4.2vh; padding: 2px 14px; margin: 0;}
+[data-testid="stSidebarNavLink"] span {font-size: .95rem;}
+[data-testid="stNavSectionHeader"] {height: 4.5vh; display: flex; align-items: flex-end; margin: 0;}
+[data-testid="stSidebarUserContent"] {padding-top: 2vh;}
+[data-testid="stSidebar"] [data-testid="stSpinner"],
+[data-testid="stSidebar"] [data-testid="stSpinner"] *,
+[data-testid="stSidebar"] [data-testid="stSkeleton"] {background: transparent !important; color: #cbd5e1 !important;}
 </style>
 """
 

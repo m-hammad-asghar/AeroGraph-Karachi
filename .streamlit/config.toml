@@ -4,6 +4,6 @@ toolbarMode = "viewer"
 [theme]
 base = "light"
 primaryColor = "#2563eb"
-backgroundColor = "#f5f7fb"
+backgroundColor = "#f3f0ea"
 secondaryBackgroundColor = "#ffffff"
 textColor = "#0f172a"
