@@ -1,0 +1,74 @@
+"""Shared styling and components."""
+import plotly.express as px
+import streamlit as st
+
+# column -> (label, unit, colour)
+METRICS = {
+    "aqi": ("Air Quality", "AQI", "#7c3aed"),
+    "temperature": ("Temperature", "°C", "#ea580c"),
+    "humidity": ("Humidity", "%", "#0891b2"),
+    "precipitation": ("Precipitation", "mm/h", "#2563eb"),
+    "uv_index": ("UV Index", "UV", "#ca8a04"),
+    "wind_speed": ("Wind Speed", "km/h", "#059669"),
+}
+LEVEL_COLORS = {"normal": "#16a34a", "watch": "#ca8a04", "warning": "#ea580c",
+                "danger": "#dc2626", "emergency": "#7f1d1d"}
+
+CSS = """
+<style>
+.block-container {padding-top: 4.5rem; max-width: 1200px;}
+.cards {display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 14px; margin: 8px 0 20px;}
+.card {background: #fff; border: 1px solid #e2e8f0; border-top: 4px solid; border-radius: 10px;
+       padding: 16px;}
+.card .name {color: #64748b; font-size: .85rem;}
+.card .value {color: #0f172a; font-size: 1.9rem; font-weight: 700;}
+.card .unit {font-size: .9rem; color: #64748b; margin-left: 4px;}
+.card .status {font-size: .8rem; font-weight: 600;}
+</style>
+"""
+
+
+def header(title, subtitle):
+    st.title(title)
+    st.caption(subtitle)
+    st.divider()
+
+
+def label(col):
+    return METRICS[col][0]
+
+
+def cards(current, alerts):
+    by_metric = {}
+    for a in alerts.values():
+        key = "precipitation" if a["metric"] == "rain_probability" else a["metric"]
+        by_metric.setdefault(key, a)
+    html = ""
+    for col, (name, unit, color) in METRICS.items():
+        a = by_metric.get(col)
+        level, text = (a["level"], a["label"]) if a else ("normal", "Normal")
+        html += (f'<div class="card" style="border-top-color:{color}"><div class="name">{name}</div>'
+                 f'<div class="value">{current[col]:.1f}<span class="unit">{unit}</span></div>'
+                 f'<div class="status" style="color:{LEVEL_COLORS[level]}">{text}</div></div>')
+    st.markdown(f'<div class="cards">{html}</div>', unsafe_allow_html=True)
+
+
+def show(fig, height=340):
+    fig.update_layout(template="plotly_white", height=height, margin=dict(l=10, r=10, t=30, b=10))
+    st.plotly_chart(fig)
+
+
+def line(df, col):
+    name, unit, color = METRICS[col]
+    fig = px.area(df, x=df.index, y=col, labels={col: f"{name} ({unit})", "x": ""})
+    fig.update_traces(line_color=color)
+    show(fig)
+
+
+def require(df, what):
+    """Stop the page politely when a table is missing."""
+    if df is None or df.empty:
+        st.info(f"No {what} available yet.")
+        st.stop()
+    return df
