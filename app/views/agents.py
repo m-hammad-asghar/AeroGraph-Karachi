@@ -20,10 +20,8 @@ def table(name, cols, empty):
         st.dataframe(df[cols].iloc[::-1].head(100), hide_index=True)
 
 
-t1, t2, t3 = st.tabs(["Activity", "Failed calls", "LLM calls"])
+t1, t2 = st.tabs(["Activity", "LLM calls"])
 with t1:
     table("agent_activity", ["time", "agent", "decision", "detail"], "No activity yet.")
 with t2:
-    table("failure_log", ["time", "agent", "model", "error", "latency_ms"], "No failures recorded.")
-with t3:
     table("agent_call_log", ["time", "agent", "model", "status", "latency_ms", "attempt"], "No calls yet.")

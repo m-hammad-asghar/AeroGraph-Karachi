@@ -7,24 +7,28 @@ import ui
 st.set_page_config(page_title="AeroGraph Karachi", layout="wide", initial_sidebar_state="expanded")
 st.markdown(ui.CSS, unsafe_allow_html=True)
 
-pages = [
-    st.Page("views/overview.py", title="Overview", default=True),
-    st.Page("views/forecast.py", title="Forecast"),
-    st.Page("views/report.py", title="Report"),
-    st.Page("views/alerts.py", title="Alerts"),
-    st.Page("views/analysis.py", title="Analysis"),
-    st.Page("views/explain.py", title="Explainability"),
-    st.Page("views/drift.py", title="Drift"),
-    st.Page("views/agents.py", title="Agents"),
-]
-page = st.navigation(pages, position="top")
+def view(name, title, **kw):
+    return st.Page(f"views/{name}.py", title=title, **kw)
+
+
+sections = {
+    "": [view("overview", "Overview", default=True)],
+    "Weather": [view("forecast", "Forecast"), view("report", "Report"), view("alerts", "Alerts")],
+    "Analytics": [view("eda", "EDA"), view("forecast_vs_actual", "Forecast vs Actual"),
+                  view("models", "Models"), view("explain", "Explainability")],
+    "Monitoring": [view("drift", "Drift"), view("agents", "Agents"), view("failures", "Failures")],
+}
+page = st.navigation(sections, position="top")
 
 with st.sidebar:
     st.header("AeroGraph Karachi")
     st.caption("Weather and air quality analytics")
     st.divider()
-    for p in pages:
-        st.page_link(p)
+    for section, items in sections.items():
+        if section:
+            st.caption(section.upper())
+        for p in items:
+            st.page_link(p)
     st.divider()
     state = data.agent_state()
     if state.get("last_run"):
